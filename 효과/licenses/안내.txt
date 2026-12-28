@@ -1,0 +1,8 @@
+이 스킬에 들어 있는 다른 사람의 작업과 라이선스
+- Pretendard 글꼴: SIL Open Font License 1.1 (Pretendard_OFL.txt)
+- 나눔명조 글꼴: SIL Open Font License 1.1 (NanumMyeongjo_OFL.txt)
+- 검은고딕(Black Han Sans) 글꼴: SIL Open Font License 1.1 (BlackHanSans_OFL.txt)
+- Lucide 아이콘: ISC (Lucide_ISC.txt)
+- YuNet 얼굴 찾기 모델: MIT (YuNet_MIT.txt)
+- MODNet 사람 떼어내기 모델: Apache License 2.0 (MODNet_Apache2.txt), 원작 github.com/ZHKKKe/MODNet
+ffmpeg, 브라우저, 받아쓰기 모델은 들어 있지 않고, 필요할 때 각 배포처에서 내려받습니다.

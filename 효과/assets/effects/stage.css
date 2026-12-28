@@ -1,0 +1,12 @@
+@font-face { font-family: Pretendard; src: url(../fonts/PretendardVariable.woff2) format("woff2"); font-weight: 45 920; }
+@font-face { font-family: Myeongjo; src: url(../fonts/NanumMyeongjo-ExtraBold.ttf) format("truetype"); font-weight: 800; }
+@font-face { font-family: BlackHan; src: url(../fonts/BlackHanSans-Regular.ttf) format("truetype"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body { font-family: Pretendard, sans-serif; color: #fff; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; }
+.slot { position: absolute; transform-origin: 0 0; }
+.num { font-variant-numeric: tabular-nums; }
+/* 유리 뒤 흐림을 만들 모양만 하얗게 찍는 모드 */
+body.mask .glass { background: #fff !important; border-color: #fff !important; box-shadow: none !important; }
+body.mask .glass > *, body.mask .glass::before, body.mask .glass::after, body.mask .noglass { visibility: hidden !important; }
