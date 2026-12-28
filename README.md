@@ -21,9 +21,9 @@ https://github.com/0sajang/gongsajang-effects-skill 여기 있는 스킬을 내 
 <summary>Claude가 읽는 설치 안내</summary>
 
 1. 저장소를 임시 폴더에 받는다. git이 없으면 `https://github.com/0sajang/gongsajang-effects-skill/archive/refs/heads/main.zip`을 받아 푼다.
-2. 안에 있는 `효과` 폴더를 통째로 `~/.claude/skills/효과`에 복사한다. 폴더 이름이 명령어가 되므로 바꾸지 않는다. 이미 있으면 새 것으로 바꾼다.
+2. 안에 있는 `효과` 폴더를 통째로 `~/.claude/skills/효과`에 복사한다. 폴더 이름이 명령어가 되므로 바꾸지 않는다. 이미 있으면 그 폴더를 지우고 새로 복사한다(사용자가 직접 고친 파일이 있으면 먼저 묻는다).
 3. `~/.claude/skills/효과/SKILL.md`가 있는지 확인하고, 그 안의 준비 단계대로 필요한 프로그램을 확인해 없으면 설치한다.
-4. 임시 폴더를 지우고, 새 대화를 열어 `/효과`를 쓰면 된다고 알려준다.
+4. 임시 폴더를 지우고, 새 대화를 열어 `/효과`를 쓰면 된다고 알려준다. 처음 한 번은 약 1.6GB를 더 받느라 오래 걸린다는 것도 알려준다.
 
 </details>
 
