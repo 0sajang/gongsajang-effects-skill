@@ -435,7 +435,9 @@ def graph(info, cx, clip, glass, data=None):
     rgb = "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuva444p"
     g = f"[0:{info['vindex']}]{base_filter(info, cx)},format=yuv444p"
     if glass:
-        g += (f",split[a][b];[b]crop={w}:{h}:{x}:{y},gblur=sigma=26:steps=3,eq=saturation=1.35:brightness=0.02[bl];"
+        # 유리판은 살짝 어두운 맑은 유리(흰 글자가 읽히게), 나머지는 밝은 유리
+        look = "gblur=sigma=15:steps=3,eq=contrast=0.62:brightness=-0.10:saturation=0.75" if data and data["effect"] == "glass" else "gblur=sigma=26:steps=3,eq=saturation=1.35:brightness=0.02"
+        g += (f",split[a][b];[b]crop={w}:{h}:{x}:{y},{look}[bl];"
               f"[2:v]alphaextract[m];[bl][m]alphamerge[gl];[a][gl]overlay={x}:{y}:format=yuv444[base];")
     elif data and data["effect"] == "timeline":  # 얼굴 화면을 아래쪽으로 옮긴다
         g += f",split[a][b];[b]crop={W}:{H - HOLE}:0:{data['cropy']}[low];[a][low]overlay=0:{HOLE}:format=yuv444[base];"

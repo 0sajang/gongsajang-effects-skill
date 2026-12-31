@@ -1,12 +1,16 @@
-// 유리판: 얼굴 양옆에 숫자·진행률·단계·그래프·글자 유리 카드
+// 유리판: 얼굴 양옆에 숫자·진행률·단계·그래프·글자를 담은 맑은 유리 카드. 글자와 아이콘은 흰색 한 가지다
 FX.glass = (stage, d) => {
-  const G = d.color || '#2F7BFF';
+  const G = d.color || '#fff', ICO = d.color || 'rgba(255,255,255,.2)';
+  const soft = p => p <= 0 ? 0 : p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(4 * p) * (1 - p * p);
   const KIND = { 숫자: 'number', 진행률: 'ring', 단계: 'steps', 그래프: 'bars', 글자: 'text' };
   stage.append(el('', `
-    .gl { width: 270px; border-radius: 36px; padding: 24px 24px 26px; color: #0f1115; text-align: left;
-      background: linear-gradient(155deg, rgba(255,255,255,.86), rgba(238,242,248,.66)); border: 2px solid rgba(255,255,255,.72);
-      box-shadow: 0 24px 54px rgba(0,0,0,.32), inset 0 2px 2px rgba(255,255,255,.8); }
-    .gl-label { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.22; color: rgba(15,17,21,.78); }
+    .gl { position: relative; width: 270px; border-radius: 44px; padding: 28px 26px 30px; color: #fff; text-align: left; text-shadow: 0 2px 10px rgba(0,0,0,.3);
+      background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 52%, rgba(255,255,255,.06));
+      box-shadow: 0 14px 30px rgba(0,0,0,.34), inset 12px 14px 20px -14px rgba(255,255,255,.5), inset -10px -12px 18px -14px rgba(255,255,255,.28); }
+    .gl::before { content: ''; position: absolute; inset: 0; border-radius: 44px; padding: 2.5px; background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,255,255,.42) 34%, rgba(255,255,255,.3) 64%, rgba(255,255,255,.78));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .gl::after { content: ''; position: absolute; inset: 0; border-radius: 44px; background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.17) 50%, transparent 62%) var(--shine, 200%) 0 / 300% 100% no-repeat; }
+    .gl-label { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1.22; color: rgba(255,255,255,.94); }
     .gl-num { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; height: 134px; line-height: 134px; white-space: nowrap; }
     .gl-num b { font-size: 132px; font-weight: 800; letter-spacing: -.05em; }
     .gl-num span { font-size: 46px; font-weight: 700; }
@@ -19,15 +23,15 @@ FX.glass = (stage, d) => {
     .gl-bars > div { flex: 1; min-width: 0; text-align: center; }
     .gl-bars b { display: block; font-size: 28px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
     .gl-bars i { display: block; margin: 6px 0; border-radius: 10px; background: ${G}; transform-origin: 50% 100%; }
-    .gl-bars span { display: block; font-size: 23px; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; color: rgba(15,17,21,.7); }
-    .gl-ico { width: 60px; height: 60px; border-radius: 18px; background: ${G}; padding: 12px; margin-bottom: 14px; }
+    .gl-bars span { display: block; font-size: 23px; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; color: rgba(255,255,255,.85); }
+    .gl-ico { width: 60px; height: 60px; border-radius: 50%; background: ${ICO}; border: 2px solid rgba(255,255,255,.62); padding: 10px; margin-bottom: 14px; }
     .gl-ico svg { width: 36px; height: 36px; color: #fff; display: block; }
     .gl-text { font-size: 42px; font-weight: 800; letter-spacing: -.035em; line-height: 1.22; }
   `, 'style'));
   const num = v => parseFloat(String(v).replace(/,/g, '')) || 0;
   const html = {
     number: i => `${i.icon ? `<div class="gl-ico">${icon(i.icon)}</div>` : ''}<div class="gl-label">${esc(i.label)}</div><div class="gl-num"><b>${esc(i.value)}</b><span>${esc(i.unit)}</span></div>`,
-    ring: i => `<div class="gl-ring"><svg viewBox="0 0 218 218"><circle cx="109" cy="109" r="94" fill="none" stroke="rgba(15,17,21,.13)" stroke-width="20"/>
+    ring: i => `<div class="gl-ring"><svg viewBox="0 0 218 218"><circle cx="109" cy="109" r="94" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="20"/>
       <circle class="arc" cx="109" cy="109" r="94" fill="none" stroke="${G}" stroke-width="20" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/></svg>
       <div class="num"><b></b><small>${esc(i.unit)}</small></div></div><div class="gl-label">${esc(i.label)}</div>`,
     bars: i => `<div class="gl-label">${esc(i.label)}</div><div class="gl-bars">${i.points.map(p => `<div><b>${esc(p.value)}${esc(p.unit)}</b><i></i><span>${esc(p.label)}</span></div>`).join('')}</div>`,
@@ -78,10 +82,11 @@ FX.glass = (stage, d) => {
     const out = at(t, d.end - .3, .3, inCubic);
     cards.forEach(({ i, n, kind, card, left }) => {
       const first = kind === 'steps' ? Math.min(i.t, i.steps[0].t) : i.t;
-      const p = at(t, first, .55, spring), o = clamp((t - first + .001) / .12);
+      const p = at(t, first, .7, soft), o = clamp((t - first + .001) / .12);
       card.style.opacity = t < first ? 0 : o * (1 - out);
       const float = clamp((t - first - .5) / 1) * Math.sin((t - first) * 1.5 + n) * 6;
-      card.style.transform = `translate(${(left ? 60 : -60) * (1 - p)}px, ${float + 30 * out}px) scale(${lerp(.72, 1, p)})`;
+      card.style.transform = `perspective(1150px) translate(${(left ? 46 : -46) * (1 - p)}px, ${float + 30 * out}px) rotateY(${(left ? 1 : -1) * (4 + 9 * (1 - p))}deg) scale(${lerp(.84, 1, p)})`;
+      card.style.setProperty('--shine', 130 - 160 * clamp((t - first - .1) / 1.1) + '%');  // 반사광이 한 번 지나간다
       if (kind === 'number') {
         const v = num(i.value), dec = (String(i.value).split('.')[1] || '').length, q = at(t, first + .05, clamp(.25 + v / 20, .3, .8), outCubic);
         card.querySelector('.gl-num b').textContent = q >= 1 || v < 10 ? i.value : (v * q).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
